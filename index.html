@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BHF Certification Academy</title>
+    <meta
+      name="description"
+      content="A certification-style training website inspired by BHF's polished brand and modern learning programs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="home">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <img src="images/bhflogo.jpg" alt="BHF logo" />
+        <span>BHF Certification Academy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="programs.html">Programs</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#verify">Verify</a>
+        <a href="login.html" id="nav-auth-link" class="login-link">Login</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Training & Certification</p>
+          <h1>Advance your career with trusted BHF learning programs.</h1>
+          <p class="hero-text">
+            Build practical knowledge in hospitality, leadership, operations, and
+            customer service through guided training and recognized certification.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="programs.html">Explore Programs</a>
+            <a class="btn btn-secondary login-link" href="login.html">Login to Portal</a>
+            <a class="btn btn-secondary" href="signup.html">Create Account</a>
+            <a class="btn btn-secondary" href="#verify">Verify a Certificate</a>
+          </div>
+          <p class="hero-welcome">Explore the full course catalog and sign in for personalized exam scheduling.</p>
+          <div class="hero-stats">
+            <div>
+              <strong>4</strong>
+              <span>Training Tracks</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Practical Learning</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Support Access</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+            alt="Training session in a professional setting"
+          />
+          <div class="hero-card-content">
+            <h3>Certified Excellence</h3>
+            <p>Hands-on modules designed for teams, leaders, and service professionals.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro" id="programs">
+        <div class="section-heading">
+          <p class="eyebrow">Programs Overview</p>
+          <h2>Choose a learning path that fits your role.</h2>
+        </div>
+        <div class="cards-grid">
+          <article class="program-card">
+            <h3>Hospitality Leadership</h3>
+            <p>Master guest experience, service standards, and team management.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="program-card">
+            <h3>Operations Excellence</h3>
+            <p>Learn efficient workflows, business systems, and day-to-day operations.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="program-card">
+            <h3>Customer Care</h3>
+            <p>Strengthen communication, conflict resolution, and customer retention.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="program-card">
+            <h3>Business Growth</h3>
+            <p>Develop strategic planning skills that support long-term professional growth.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="program-card">
+            <h3>Digital Hospitality Tools</h3>
+            <p>Master modern tools for bookings, guest management, and service coordination.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="program-card">
+            <h3>Team Development</h3>
+            <p>Build coaching skills that help your staff deliver consistent, quality service.</p>
+            <a href="#contact">Learn More</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section schedule-section">
+        <div class="section-heading">
+          <p class="eyebrow">Exam Schedule</p>
+          <h2>Certification dates and planning</h2>
+        </div>
+        <div class="schedule-card">
+          <p>No scheduled exams yet. Check back after signing in for personalized certification dates.</p>
+        </div>
+      </section>
+
+      <section class="section benefits" id="benefits">
+        <div class="section-heading">
+          <p class="eyebrow">Why BHF Training</p>
+          <h2>Structured learning with a strong company foundation.</h2>
+        </div>
+        <div class="benefits-layout">
+          <div class="benefit-list">
+            <div class="benefit-item">
+              <h3>Professional instructors</h3>
+              <p>Learn from experienced trainers grounded in real business operations.</p>
+            </div>
+            <div class="benefit-item">
+              <h3>Recognized certification</h3>
+              <p>Earn a certificate that reflects your commitment to excellence.</p>
+            </div>
+            <div class="benefit-item">
+              <h3>Flexible learning</h3>
+              <p>Access modules that fit around your job, schedule, and growth goals.</p>
+            </div>
+          </div>
+          <div class="benefit-panel">
+            <h3>Who it’s for</h3>
+            <ul>
+              <li>Frontline hospitality professionals</li>
+              <li>Team leaders and supervisors</li>
+              <li>Business owners and entrepreneurs</li>
+              <li>Operations and customer experience teams</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section verify-section" id="verify">
+        <div class="verify-card">
+          <p class="eyebrow">Verify a Certificate</p>
+          <h2>Check the validity of a training credential.</h2>
+          <p>Enter a 16-character certificate code to confirm its status.</p>
+          <form id="verify-form">
+            <input
+              id="certificate-code"
+              name="certificate-code"
+              type="text"
+              maxlength="16"
+              placeholder="Enter code"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Verify</button>
+          </form>
+          <p id="verify-result" class="verify-result" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div>
+        <img src="images/bhflogo.jpg" alt="BHF logo" />
+        <p>BHF Group of Companies</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#verify">Verify</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>education@bhf.com</p>
+        <p>+63 74 442 1000</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const bhfAuth = localStorage.getItem('bhf_auth');
+      if (bhfAuth) {
+        try {
+          const auth = JSON.parse(bhfAuth);
+          const authLink = document.getElementById('nav-auth-link');
+          const loginLinks = Array.from(document.querySelectorAll('a.login-link:not(#logout-button)'));
+          const label = auth.name ? auth.name.split(' ')[0] : 'Login';
+          if (authLink) {
+            authLink.href = 'dashboard.html';
+            authLink.textContent = label;
+          }
+          loginLinks.forEach((link) => {
+            link.href = 'dashboard.html';
+            link.textContent = label;
+          });
+        } catch (e) {
+          console.warn('BHF auth fallback failed', e);
+        }
+      }
+    </script>
+  </body>
+</html>

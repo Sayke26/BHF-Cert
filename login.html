@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | BHF Certification Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-panel">
+          <a class="brand" href="index.html">
+            <img src="images/bhflogo.jpg" alt="BHF logo" />
+            <span>BHF Certification Academy</span>
+          </a>
+          <h2>Welcome back</h2>
+          <p>Sign in to access your learning dashboard and certifications.</p>
+
+          <form id="login-form" class="auth-form" onsubmit="return handleLogin(event)">
+            <input id="email" type="email" placeholder="Email address" required />
+            <input id="password" type="password" placeholder="Password" required />
+            <button class="btn btn-primary" type="submit">Sign In</button>
+          </form>
+
+          <div class="auth-actions">
+            <a class="btn btn-secondary" href="signup.html">Create account</a>
+          </div>
+
+          <div class="auth-links">
+            <a href="index.html">Back home</a>
+            <a href="programs.html">View programs</a>
+          </div>
+          <p class="form-note">
+            Don't have an account? <a href="signup.html">Sign up</a> now.
+          </p>
+          <p id="login-note" class="form-note"></p>
+        </div>
+
+        <div class="auth-panel hero-panel">
+          <p class="eyebrow">Secure portal</p>
+          <h2>Learn, certify, and grow with BHF.</h2>
+          <p>Track your training progress, manage enrollments, and keep your credentials in one place.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      if (typeof window.handleLogin !== "function") {
+        window.handleLogin = function (event) {
+          event.preventDefault();
+          const note = document.getElementById("login-note");
+          const email = document.getElementById("email")?.value.trim().toLowerCase() || "";
+          const password = document.getElementById("password")?.value || "";
+          const defaultAccounts = [
+            { email: "admin@bhf.com", password: "123456", name: "Admin", role: "admin" },
+            { email: "alice@bhf.com", password: "leadership123", name: "Alice Santos" },
+            { email: "marco@bhf.com", password: "opssecure42", name: "Marco dela Cruz" },
+            { email: "jane@bhf.com", password: "service2026", name: "Jane Reyes" }
+          ];
+
+          let stored = localStorage.getItem("bhf_accounts");
+          let accounts = [];
+          try {
+            accounts = stored ? JSON.parse(stored) : [];
+          } catch {
+            accounts = [];
+          }
+
+          const adminExists = accounts.some((item) => item.email.toLowerCase() === "admin@bhf.com");
+          if (!adminExists) {
+            accounts.unshift(defaultAccounts[0]);
+          }
+
+          if (accounts.length === 0) {
+            accounts = defaultAccounts;
+          }
+
+          localStorage.setItem("bhf_accounts", JSON.stringify(accounts));
+
+          if (!email.includes("@") || password.length < 6) {
+            if (note) {
+              note.textContent = "Please enter a valid email and a password with at least 6 characters.";
+              note.style.color = "#b33a3a";
+            }
+            return false;
+          }
+
+          const account = accounts.find(
+            (item) => item.email.toLowerCase() === email && item.password === password
+          );
+
+          if (!account) {
+            if (note) {
+              note.textContent = "No account matches those credentials. Please use a valid BHF account.";
+              note.style.color = "#b33a3a";
+            }
+            return false;
+          }
+
+          localStorage.setItem("bhf_auth", JSON.stringify({ email: account.email, name: account.name, role: account.role }));
+          if (note) {
+            note.textContent = "Login successful. Redirecting to your dashboard...";
+            note.style.color = "#2f7a4b";
+          }
+
+          setTimeout(() => {
+            window.location.href = account.role === "admin" ? "admin.html" : "dashboard.html";
+          }, 800);
+
+          return false;
+        };
+      }
+    </script>
+  </body>
+</html>

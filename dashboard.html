@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | BHF Certification Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="images/bhflogo.jpg" alt="BHF logo" />
+        <span>BHF Certification Academy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="programs.html">Programs</a>
+        <a href="index.html#verify">Verify</a>
+        <a href="dashboard.html" id="nav-auth-link" class="login-link">Profile</a>
+        <a href="login.html" id="logout-button">Logout</a>
+      </nav>
+    </header>
+
+    <main class="dashboard-shell">
+      <h1 id="dashboard-welcome">Welcome back</h1>
+      <p>Your learning dashboard is ready. Continue your certification path and review your active courses.</p>
+      <div id="admin-panel-action" class="dashboard-actions hidden"></div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>Active courses</h3>
+          <ul>
+            <li>Hospitality Leadership</li>
+            <li>Customer Experience Essentials</li>
+            <li>Operations and Workflow Mastery</li>
+          </ul>
+        </div>
+        <div class="dashboard-card">
+          <h3>Upcoming milestones</h3>
+          <ul>
+            <li>Module review: Friday</li>
+            <li>Certification exam: Next week</li>
+            <li>Mentor session: 2 days left</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      const bhfAuth = localStorage.getItem('bhf_auth');
+      if (bhfAuth) {
+        try {
+          const auth = JSON.parse(bhfAuth);
+          const authLink = document.getElementById('nav-auth-link');
+          const loginLinks = Array.from(document.querySelectorAll('a.login-link:not(#logout-button)'));
+          const label = auth.name ? auth.name.split(' ')[0] : 'Login';
+          if (authLink) {
+            authLink.href = 'dashboard.html';
+            authLink.textContent = label;
+          }
+          loginLinks.forEach((link) => {
+            if (link.id !== 'logout-button') {
+              link.href = 'dashboard.html';
+              link.textContent = label;
+            }
+          });
+        } catch (e) {
+          console.warn('BHF auth fallback failed', e);
+        }
+      }
+    </script>
+  </body>
+</html>

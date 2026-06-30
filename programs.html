@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BHF Programs | Certification Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="programs">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="images/bhflogo.jpg" alt="BHF logo" />
+        <span>BHF Certification Academy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="programs.html">Programs</a>
+        <a href="index.html#benefits">Benefits</a>
+        <a href="index.html#verify">Verify</a>
+        <a href="login.html" id="nav-auth-link" class="login-link">Login</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <h1>Explore our certification programs</h1>
+      <p>Browse a curated list of practical courses designed for professionals and growing teams.</p>
+
+      <div class="course-toolbar">
+        <input id="course-search" type="text" placeholder="Search courses" />
+        <select id="course-filter">
+          <option value="All">All categories</option>
+          <option value="Leadership">Leadership</option>
+          <option value="Service">Service</option>
+          <option value="Operations">Operations</option>
+          <option value="Business">Business</option>
+          <option value="Technology">Technology</option>
+        </select>
+      </div>
+
+      <div class="schedule-panel">
+        <h2>Certification exam schedule</h2>
+        <p id="exam-schedule">Sign in to view upcoming certification exam dates and planning details.</p>
+      </div>
+
+      <div id="courses-grid" class="course-grid"></div>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div>
+        <img src="images/bhflogo.jpg" alt="BHF logo" />
+        <p>BHF Group of Companies</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="login.html" class="login-link">Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>education@bhf.com</p>
+        <p>+63 74 442 1000</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const bhfAuth = localStorage.getItem('bhf_auth');
+      if (bhfAuth) {
+        try {
+          const auth = JSON.parse(bhfAuth);
+          const authLink = document.getElementById('nav-auth-link');
+          const loginLinks = Array.from(document.querySelectorAll('a.login-link:not(#logout-button)'));
+          const label = auth.name ? auth.name.split(' ')[0] : 'Login';
+          if (authLink) {
+            authLink.href = 'dashboard.html';
+            authLink.textContent = label;
+          }
+          loginLinks.forEach((link) => {
+            link.href = 'dashboard.html';
+            link.textContent = label;
+          });
+        } catch (e) {
+          console.warn('BHF auth fallback failed', e);
+        }
+      }
+    </script>
+  </body>
+</html>

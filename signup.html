@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | BHF Certification Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="signup">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-panel">
+          <a class="brand" href="index.html">
+            <img src="images/bhflogo.jpg" alt="BHF logo" />
+            <span>BHF Certification Academy</span>
+          </a>
+          <h2>Create your account</h2>
+          <p>Register for the BHF Certification Academy and start your training journey.</p>
+
+          <form id="signup-form" class="auth-form" onsubmit="return handleSignup(event)">
+            <input id="signup-name" type="text" placeholder="Full name" required />
+            <input id="signup-email" type="email" placeholder="Email address" required />
+            <input id="signup-password" type="password" placeholder="Password" required />
+            <input id="signup-confirm" type="password" placeholder="Confirm password" required />
+            <button class="btn btn-primary" type="submit">Sign Up</button>
+          </form>
+
+          <div class="auth-links">
+            <a href="login.html">Already have an account?</a>
+            <a href="programs.html">View programs</a>
+          </div>
+          <p id="signup-note" class="form-note"></p>
+        </div>
+
+        <div class="auth-panel hero-panel">
+          <p class="eyebrow">Join the academy</p>
+          <h2>Get access to certifications, courses, and progress tracking.</h2>
+          <p>Build your skills with practical lessons and earn a recognized BHF credential.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      if (typeof window.handleSignup !== "function") {
+        window.handleSignup = function (event) {
+          event.preventDefault();
+          const note = document.getElementById("signup-note");
+          const name = document.getElementById("signup-name")?.value.trim() || "";
+          const email = document.getElementById("signup-email")?.value.trim().toLowerCase() || "";
+          const password = document.getElementById("signup-password")?.value || "";
+          const confirm = document.getElementById("signup-confirm")?.value || "";
+
+          if (!name || !email.includes("@") || password.length < 6 || password !== confirm) {
+            if (note) {
+              note.textContent = "Please complete all fields and ensure passwords match.";
+              note.style.color = "#b33a3a";
+            }
+            return false;
+          }
+
+          const stored = localStorage.getItem("bhf_accounts");
+          const accounts = stored ? JSON.parse(stored) : [];
+          const exists = accounts.some((item) => item.email.toLowerCase() === email);
+
+          if (exists) {
+            if (note) {
+              note.textContent = "An account with this email already exists. Please log in instead.";
+              note.style.color = "#b33a3a";
+            }
+            return false;
+          }
+
+          accounts.push({ email, password, name });
+          localStorage.setItem("bhf_accounts", JSON.stringify(accounts));
+          localStorage.setItem("bhf_auth", JSON.stringify({ email, name }));
+
+          if (note) {
+            note.textContent = "Account created successfully. Redirecting to your dashboard...";
+            note.style.color = "#2f7a4b";
+          }
+
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 800);
+
+          return false;
+        };
+      }
+    </script>
+  </body>
+</html>
